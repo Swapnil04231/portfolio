@@ -33,7 +33,10 @@
   .hero-name { font-family: var(--font-head); font-size: clamp(56px, 9vw, 110px); font-weight: 800; line-height: 0.95; letter-spacing: -3px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
   .hero-name .line2 { display: block; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200%; animation: shimmer 4s linear infinite, fadeUp 0.8s 0.4s forwards; }
   @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
-  .hero-desc { max-width: 560px; color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-desc { max-width: 600px; color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
+  .hero-stats { display: flex; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+  .hero-stat-num { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--accent3); }
+  .hero-stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; margin-top: 2px; }
   .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
   .btn { display: inline-block; padding: 14px 32px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: all 0.2s; cursor: pointer; }
   .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
@@ -70,7 +73,8 @@
   .proj-card:hover::after { opacity: 1; }
   .proj-card.clickable { cursor: pointer; }
   .proj-card.clickable:hover .proj-title { color: var(--accent); }
-  .proj-num { font-size: 11px; color: var(--accent); letter-spacing: 2px; margin-bottom: 16px; }
+  .proj-card.featured { border-color: var(--accent3); grid-column: span 2; }
+  .proj-badge { display: inline-block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent3); background: rgba(109,250,204,0.1); border: 1px solid rgba(109,250,204,0.3); padding: 3px 10px; border-radius: 3px; margin-bottom: 16px; width: fit-content; }
   .proj-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text); transition: color 0.2s; }
   .proj-tech { font-size: 11px; color: var(--accent3); margin-bottom: 16px; letter-spacing: 0.5px; }
   .proj-desc { color: var(--muted); font-size: 13px; line-height: 1.8; flex: 1; }
@@ -93,6 +97,17 @@
   .exp-bullets li { color: var(--muted); font-size: 13px; line-height: 1.8; padding-left: 16px; position: relative; margin-bottom: 6px; }
   .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; }
 
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px; transition: border-color 0.2s; }
+  .cert-card:hover { border-color: var(--accent2); }
+  .cert-name { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .cert-issuer { font-size: 11px; color: var(--accent2); letter-spacing: 0.5px; margin-bottom: 10px; }
+  .cert-meta { font-size: 11px; color: var(--muted); }
+
+  .lang-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+  .lang-pill { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 8px 18px; font-size: 12px; color: var(--text); }
+  .lang-pill span { color: var(--accent3); margin-left: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
   #contact { text-align: center; }
   .contact-card { max-width: 600px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 56px; }
   .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
@@ -110,6 +125,8 @@
     section { padding: 80px 20px; } .hero-inner { padding: 0 20px; }
     .about-grid { grid-template-columns: 1fr; gap: 40px; }
     .hero-name { letter-spacing: -2px; }
+    .proj-card.featured { grid-column: span 1; }
+    .hero-stats { gap: 24px; }
   }
 </style>
 </head>
@@ -123,15 +140,21 @@
     <a href="#about">About</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
+    <a href="#certifications">Certs</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
 
 <div id="hero">
   <div class="hero-inner">
-    <div class="hero-tag">// Software Developer · Kolhapur, India</div>
+    <div class="hero-tag">// AI/ML Developer · Generative AI Engineer · Ichalkaranji, India</div>
     <h1 class="hero-name">Swapnil<br><span class="line2">Bagale.</span></h1>
-    <p class="hero-desc">Backend developer crafting REST APIs, AI-powered applications, and scalable systems with Java Spring Boot & Python. Passionate about turning real-world problems into elegant solutions.</p>
+    <p class="hero-desc">AI/ML developer building production-grade intelligent systems — RAG pipelines, LLM-powered apps, NLP chatbots, and voice assistants — with Python, LangChain, FAISS, and the OpenAI API. Strong backend foundation in Spring Boot and REST APIs to match.</p>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">70%</div><div class="hero-stat-label">Manual effort reduced<br>via LLM automation</div></div>
+      <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Offline RAG inference<br>(Sanskrit chatbot)</div></div>
+      <div><div class="hero-stat-num">8.7</div><div class="hero-stat-label">MCA CGPA</div></div>
+    </div>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View Projects</a>
       <a href="#contact" class="btn btn-outline">Get in Touch</a>
@@ -144,27 +167,27 @@
   <h2 class="section-title">Who I Am</h2>
   <div class="about-grid fade-in">
     <div class="about-text">
-      <p>I'm a motivated Software Developer with hands-on experience in backend development, Python automation, and AI-based applications.</p>
-      <p>I specialize in building REST APIs, real-time systems, and scalable backend solutions using Java (Spring Boot) and Python. I also work with the full MERN stack for end-to-end web applications.</p>
-      <p>I'm deeply interested in Generative AI, LLM-based applications, and building tools that automate repetitive tasks and make people's lives easier.</p>
+      <p>I'm an AI/ML developer with hands-on experience building intelligent systems: RAG pipelines, LLM-powered applications, NLP chatbots, and voice assistants using Python, LangChain, FAISS, and the OpenAI API.</p>
+      <p>I integrate large language models into real-world automation, cutting manual effort by up to 70% across deployed projects, and I've worked with Generative AI on Google Cloud, prompt engineering, and embedding-based semantic search.</p>
+      <p>My backend foundation in Spring Boot and REST APIs rounds this out, letting me take an AI system from prototype to a properly deployed service.</p>
     </div>
     <div class="about-info">
       <div class="info-item"><div class="info-icon">📍</div><div><div class="info-label">Location</div><div class="info-val">Ichalkaranji, Maharashtra</div></div></div>
-      <div class="info-item"><div class="info-icon">🎓</div><div><div class="info-label">Education</div><div class="info-val">MCA — Dy Patil Agriculture & Technical University (8.1 CGPA)</div></div></div>
+      <div class="info-item"><div class="info-icon">🎓</div><div><div class="info-label">Education</div><div class="info-val">MCA — Dy Patil Agriculture & Technical University (CGPA 8.7)</div></div></div>
       <div class="info-item"><div class="info-icon">📧</div><div><div class="info-label">Email</div><div class="info-val">swapnilbagale07@gmail.com</div></div></div>
-      <div class="info-item"><div class="info-icon">📱</div><div><div class="info-label">Phone</div><div class="info-val">8856986644</div></div></div>
+      <div class="info-item"><div class="info-icon">📱</div><div><div class="info-label">Phone</div><div class="info-val">+91-8856986644</div></div></div>
     </div>
   </div>
   <div style="margin-top: 80px;">
     <div class="section-label">Skills</div>
     <h2 class="section-title" style="margin-bottom:40px;">Tech Stack</h2>
     <div class="skills-grid fade-in">
-      <div class="skill-card"><div class="skill-cat">Backend</div><div class="skill-tags"><span class="tag">Spring Boot</span><span class="tag">REST APIs</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">Node.js</span><span class="tag">JSON</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Frontend</div><div class="skill-tags"><span class="tag">React JS</span><span class="tag">HTML5</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Databases</div><div class="skill-tags"><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">SQLite</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Tools & Platforms</div><div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Docker</span><span class="tag">AWS</span><span class="tag">Postman</span><span class="tag">Swagger</span></div></div>
-      <div class="skill-card"><div class="skill-cat">ML & Gen AI</div><div class="skill-tags"><span class="tag">LLM Apps</span><span class="tag">RAG</span><span class="tag">LangChain</span><span class="tag">OpenAI API</span><span class="tag">NLP</span><span class="tag">Prompt Eng.</span></div></div>
-      <div class="skill-card"><div class="skill-cat">OS & DevOps</div><div class="skill-tags"><span class="tag">Linux CLI</span><span class="tag">File Handling</span><span class="tag">Process Mgmt</span></div></div>
+      <div class="skill-card"><div class="skill-cat">AI & Generative AI</div><div class="skill-tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Generative AI</span><span class="tag">Prompt Engineering</span><span class="tag">Chatbot Dev</span><span class="tag">Speech Recognition</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Frameworks & Libraries</div><div class="skill-tags"><span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">Ollama</span><span class="tag">TinyLlama</span><span class="tag">Gradio</span><span class="tag">OpenAI API</span><span class="tag">Hugging Face</span><span class="tag">Sentence Transformers</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span></div></div>
+      <div class="skill-card"><div class="skill-cat">ML Concepts</div><div class="skill-tags"><span class="tag">NLP</span><span class="tag">GAN</span><span class="tag">Deep Learning</span><span class="tag">Embedding Models</span><span class="tag">Vector Search</span><span class="tag">Semantic Retrieval</span><span class="tag">Intent Classification</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Backend & APIs</div><div class="skill-tags"><span class="tag">Spring Boot</span><span class="tag">REST API</span><span class="tag">FastAPI</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Databases & Vector Stores</div><div class="skill-tags"><span class="tag">FAISS</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">SQLite</span></div></div>
+      <div class="skill-card"><div class="skill-cat">Cloud, MLOps & Tools</div><div class="skill-tags"><span class="tag">Google Cloud AI</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Git/GitHub</span><span class="tag">Postman</span><span class="tag">Swagger</span><span class="tag">Jupyter</span><span class="tag">Linux CLI</span></div></div>
     </div>
   </div>
 </section>
@@ -174,14 +197,30 @@
   <h2 class="section-title">Where I've Worked</h2>
   <div class="exp-timeline fade-in">
     <div class="exp-item">
+      <div class="exp-company">Implisoft</div>
+      <div class="exp-role">AI/ML Engineer</div>
+      <div class="exp-period">Jul 2026 – Present · Full-Time</div>
+      <ul class="exp-bullets">
+        <li>Building and deploying AI/ML-powered features, integrating LLMs and backend systems into production workflows</li>
+      </ul>
+    </div>
+    <div class="exp-item">
       <div class="exp-company">Ascensify Technologies</div>
       <div class="exp-role">Backend Developer</div>
-      <div class="exp-period">Kolhapur · Jan 2026 – Present</div>
+      <div class="exp-period">Kolhapur · Jan 2026 – Jul 2026</div>
       <ul class="exp-bullets">
-        <li>Developed and tested REST APIs using Spring Boot for backend services</li>
-        <li>Integrated MySQL/MongoDB databases for efficient data handling</li>
-        <li>Improved API performance and reduced response time through optimized queries</li>
-        <li>Used Git for version control and collaborated in an Agile development environment</li>
+        <li>Designed and deployed 10+ REST APIs using Java Spring Boot; optimized MySQL/MongoDB queries, reducing API response time by ~35%</li>
+        <li>Collaborated in Agile sprints using Git/GitHub; documented APIs with Postman and Swagger, ensuring 99% endpoint reliability</li>
+        <li>Applied backend engineering best practices (MVC, modular design) directly supporting AI application deployment pipelines</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-company">SmartBridge (AICTE)</div>
+      <div class="exp-role">Virtual Intern — Google Cloud Generative AI</div>
+      <div class="exp-period">Remote · Feb 2026 – Apr 2026 · Cert ID: VIP-AI-2026-0213</div>
+      <ul class="exp-bullets">
+        <li>Completed an AICTE-recognized program on Generative AI covering LLM fundamentals, prompt engineering, and Google Cloud AI APIs</li>
+        <li>Implemented practical Generative AI use cases including model API integration and output evaluation on GCP</li>
       </ul>
     </div>
   </div>
@@ -192,48 +231,56 @@
   <h2 class="section-title">What I've Built</h2>
   <div class="projects-grid fade-in">
 
-    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/ai-email-writer-extension/','_blank')">
-      <div class="proj-num">01</div>
-      <div class="proj-title">AI Email Reply Generator</div>
-      <div class="proj-tech">JavaScript · Manifest V3 · Spring Boot · REST API</div>
-      <div class="proj-desc">Chrome Extension that generates AI-powered email replies directly inside Gmail's compose interface. Uses MutationObserver for reliable UI injection into Gmail's SPA architecture.</div>
-      <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/ai-email-writer-extension/" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
+    <div class="proj-card featured">
+      <div class="proj-badge">Featured — Fully Offline RAG</div>
+      <div class="proj-title">Sanskrit RAG System — Offline Multilingual AI Chatbot</div>
+      <div class="proj-tech">Python · LangChain · FAISS · Ollama · TinyLlama · Sentence Transformers · Gradio</div>
+      <div class="proj-desc">A fully CPU-based RAG chatbot for Sanskrit documents combining LangChain orchestration, a FAISS vector store, and a TinyLlama LLM for 100% offline inference with no cloud dependency. The ingestion pipeline parses PDFs/text, chunks and embeds them multilingually, and indexes 500+ chunks for sub-second semantic retrieval. Ollama-hosted TinyLlama generates context-aware answers grounded in the retrieved chunks, served through a Gradio UI with under 2-second end-to-end response latency on CPU.</div>
+      <div class="proj-footer"><span class="proj-no-link">Private Project</span></div>
     </div>
 
     <div class="proj-card">
       <div class="proj-num">02</div>
-      <div class="proj-title">AI Chatbot on Custom Data</div>
-      <div class="proj-tech">Python · RAG · Botpress</div>
-      <div class="proj-desc">AI-powered chatbot to automate admission-related queries. Handled 100+ user queries/day, improving response accuracy by 30% through continuous optimization.</div>
+      <div class="proj-title">AI Chatbot on Custom Institutional Data</div>
+      <div class="proj-tech">Python · RAG · NLP · Botpress · Intent Classification</div>
+      <div class="proj-desc">Domain-specific AI chatbot automating 100+ daily admission queries, saving 3+ hours of manual staff time per day. Trained a RAG pipeline on custom institutional data, improving response accuracy by 30% through iterative prompt optimization, with intent classification across 50+ query categories.</div>
       <div class="proj-footer"><span class="proj-no-link">Private Project</span></div>
     </div>
 
-    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/Jarvis-ai','_blank')">
+    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/ai-email-writer-extension/','_blank')">
       <div class="proj-num">03</div>
-      <div class="proj-title">Jarvis AI — Voice Assistant</div>
-      <div class="proj-tech">Python · OpenAI API · LLM</div>
-      <div class="proj-desc">Voice-controlled assistant to automate daily system tasks — opening apps, web searching, and file operations — using speech recognition and LLM-powered command processing.</div>
+      <div class="proj-title">AI Email Reply Generator</div>
+      <div class="proj-tech">JavaScript · Manifest V3 · Spring Boot · OpenAI API · REST API</div>
+      <div class="proj-desc">Chrome Extension that generates context-aware, tone-customizable email replies directly inside Gmail's compose window, backed by a Spring Boot REST API for prompt construction. Cut manual email drafting time by ~70% via one-click generation, using MutationObserver for reliable DOM injection into Gmail's SPA.</div>
+      <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/ai-email-writer-extension/" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
+    </div>
+
+    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/Jarvis-ai','_blank')">
+      <div class="proj-num">04</div>
+      <div class="proj-title">Jarvis AI — LLM-Powered Voice Assistant</div>
+      <div class="proj-tech">Python · OpenAI API · LLM · SpeechRecognition · pyttsx3</div>
+      <div class="proj-desc">Modular voice assistant integrating speech recognition with an OpenAI LLM for natural language command processing. Automates 10+ system workflows — app launch, web search, file operations — reducing manual effort by ~60%, with a plug-and-play skill architecture for adding new commands.</div>
       <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/Jarvis-ai" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
     </div>
 
     <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/HouseRent','_blank')">
-      <div class="proj-num">04</div>
+      <div class="proj-num">05</div>
       <div class="proj-title">House Rent Management System</div>
       <div class="proj-tech">MongoDB · Express.js · React.js · Node.js (MERN)</div>
-      <div class="proj-desc">Full-stack MERN rental management system with RESTful APIs for managing tenants, rent payments, and transaction history with a responsive React frontend.</div>
+      <div class="proj-desc">Full-stack rental management platform with RESTful APIs for tenants, rent tracking, and payment history, reducing manual paperwork by 80%. Includes a designed MongoDB schema and a responsive React frontend with real-time data interaction.</div>
       <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/HouseRent" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
     </div>
 
     <div class="proj-card">
-      <div class="proj-num">05</div>
+      <div class="proj-num">06</div>
       <div class="proj-title">Construction ERP System</div>
-      <div class="proj-tech">Java · Spring Boot · MongoDB</div>
-      <div class="proj-desc">Backend ERP for construction material tracking, billing, and inventory management. Built with modular architecture for scalability and maintainability.</div>
+      <div class="proj-tech">Java · Spring Boot · MongoDB · REST API</div>
+      <div class="proj-desc">Backend ERP system with Spring Boot REST APIs across 3 core modules — material intake, inventory tracking, and financial reporting — built with a modular architecture for scalability and future domain extensions.</div>
       <div class="proj-footer"><span class="proj-no-link">Private Project</span></div>
     </div>
 
     <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/ANPR','_blank')">
-      <div class="proj-num">06</div>
+      <div class="proj-num">07</div>
       <div class="proj-title">ANPR — Number Plate Recognition</div>
       <div class="proj-tech">Python · OpenCV · Jupyter Notebook</div>
       <div class="proj-desc">Automatic Number Plate Recognition system that detects and extracts vehicle license plates from images using computer vision techniques and OpenCV.</div>
@@ -241,34 +288,62 @@
     </div>
 
     <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/Whatsapp-clone','_blank')">
-      <div class="proj-num">07</div>
+      <div class="proj-num">08</div>
       <div class="proj-title">WhatsApp Clone</div>
       <div class="proj-tech">Java · Servlet · Applet · Socket Programming</div>
-      <div class="proj-desc">Real-time chat application modeled after WhatsApp, built using Java Servlets and Applets. Implements socket-based communication between Client and Server for live message exchange.</div>
+      <div class="proj-desc">Real-time chat application modeled after WhatsApp, built using Java Servlets and Applets, with socket-based communication between client and server for live message exchange.</div>
       <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/Whatsapp-clone" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
     </div>
 
     <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/Face-Detection','_blank')">
-      <div class="proj-num">08</div>
+      <div class="proj-num">09</div>
       <div class="proj-title">Face Detection System</div>
       <div class="proj-tech">Python · OpenCV · Jupyter Notebook</div>
-      <div class="proj-desc">Real-time face detection system using Python and OpenCV that identifies and highlights human faces from images or live camera feed using Haar Cascade classifiers.</div>
+      <div class="proj-desc">Real-time face detection system that identifies and highlights human faces from images or live camera feed using Haar Cascade classifiers.</div>
       <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/Face-Detection" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
     </div>
 
   </div>
 </section>
 
+<section id="certifications">
+  <div class="section-label">04 / Certifications</div>
+  <h2 class="section-title">Credentials</h2>
+  <div class="cert-grid fade-in">
+    <div class="cert-card">
+      <div class="cert-name">Google Cloud Generative AI Virtual Internship</div>
+      <div class="cert-issuer">SmartBridge / AICTE</div>
+      <div class="cert-meta">May 2026 · ID: VIP-AI-2026-0213</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">GenAI Powered Data Analytics Job Simulation</div>
+      <div class="cert-issuer">Tata / Forage</div>
+      <div class="cert-meta">April 2026 · EDA, risk profiling, AI-driven collections, data storytelling</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">Cybersecurity Analyst Job Simulation</div>
+      <div class="cert-issuer">Tata / Forage</div>
+      <div class="cert-meta">July 2025 · IAM fundamentals, strategy assessment, custom IAM solutions</div>
+    </div>
+  </div>
+  <div class="lang-row fade-in">
+    <div class="lang-pill">English <span>Professional</span></div>
+    <div class="lang-pill">Hindi <span>Fluent</span></div>
+    <div class="lang-pill">Marathi <span>Native</span></div>
+    <div class="lang-pill">Kannada <span>Conversational</span></div>
+  </div>
+</section>
+
 <section id="contact">
-  <div class="section-label">04 / Contact</div>
+  <div class="section-label">05 / Contact</div>
   <h2 class="section-title">Let's Connect</h2>
   <div class="contact-card fade-in">
-    <p style="color:var(--muted); font-size:14px; line-height:1.8; margin-bottom:8px;">I'm open to new opportunities, collaborations, and interesting projects.<br>Feel free to reach out!</p>
+    <p style="color:var(--muted); font-size:14px; line-height:1.8; margin-bottom:8px;">I'm open to AI/ML Developer and Generative AI Engineer roles, collaborations, and interesting projects.<br>Feel free to reach out!</p>
     <div class="contact-links">
       <a href="mailto:swapnilbagale07@gmail.com" class="contact-link"><span>✉</span> swapnilbagale07@gmail.com</a>
       <a href="https://github.com/Swapnil04231" target="_blank" class="contact-link"><span>⌥</span> GitHub</a>
       <a href="https://www.linkedin.com/in/swapnil-bagale-1914311b4/" target="_blank" class="contact-link"><span>in</span> LinkedIn</a>
-      <a href="tel:8856986644" class="contact-link"><span>☎</span> 8856986644</a>
+      <a href="tel:8856986644" class="contact-link"><span>☎</span> +91-8856986644</a>
     </div>
   </div>
 </section>
