@@ -2,359 +2,484 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Swapnil Bagale — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swapnil Bagale – AI/ML Engineer (LLM, RAG, Voice AI, Agentic AI)</title>
+<meta name="description" content="Swapnil Bagale is an AI/ML engineer who builds LLM, RAG, voice and agentic AI systems with Python, LangChain, FAISS and FastAPI, backed by Spring Boot REST API experience. MCA 2026, open to AI/ML Engineer roles.">
+<meta name="theme-color" content="#1F3A8A">
+<link rel="canonical" href="https://swapnil04231.github.io/portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Swapnil Bagale – AI/ML Engineer">
+<meta property="og:description" content="LLM, RAG, voice and agentic AI projects with measured results. Resume, projects and contact details.">
+<meta property="og:url" content="https://swapnil04231.github.io/portfolio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F3A8A'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='30' text-anchor='middle' fill='white'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Swapnil Bagale",
+  "jobTitle": "AI/ML Engineer",
+  "url": "https://swapnil04231.github.io/portfolio/",
+  "email": "mailto:swapnilbagale07@gmail.com",
+  "address": { "@type": "PostalAddress", "addressLocality": "Ichalkaranji", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+  "sameAs": ["https://github.com/Swapnil04231", "https://www.linkedin.com/in/swapnil-bagale-1914311b4/"]
+}
+</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --bg: #0a0a0f; --surface: #111118; --card: #16161f; --border: #2a2a3a;
-    --accent: #7c6dfa; --accent2: #fa6d8a; --accent3: #6dfacc;
-    --text: #e8e8f0; --muted: #888899;
-    --font-head: 'Syne', sans-serif; --font-mono: 'DM Mono', monospace;
+    --bg: #F6F7F9; --surface: #FFFFFF; --ink: #0F172A; --muted: #475569; --line: #DDE2EA;
+    --accent: #1F3A8A; --accent-soft: #E8EDFB; --on-accent: #FFFFFF;
+    --head: 'Bricolage Grotesque', 'Segoe UI', Arial, sans-serif;
+    --body: 'IBM Plex Sans', 'Segoe UI', Arial, sans-serif;
   }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: 14px; line-height: 1.7; overflow-x: hidden; }
-  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events: none; z-index: 9999; opacity: 0.4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0E1320; --surface: #151B2B; --ink: #E8ECF4; --muted: #A6B0C3; --line: #263049; --accent: #9DB2FF; --accent-soft: #1B2547; --on-accent: #0E1320; }
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 6px; z-index: 200; }
+  .skip:focus { left: 8px; }
 
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 18px 48px; background: rgba(10,10,15,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
-  .nav-logo { font-family: var(--font-head); font-weight: 800; font-size: 20px; letter-spacing: -0.5px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .nav-links { display: flex; gap: 32px; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; transition: color 0.2s; }
+  /* Nav */
+  .nav { position: sticky; top: 0; z-index: 100; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav-in { max-width: 1080px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 28px; }
+  .brand { font-family: var(--head); font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; margin-right: auto; }
+  .nav-links { display: flex; gap: 22px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 500; }
   .nav-links a:hover { color: var(--accent); }
 
-  .orb { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
-  .orb1 { width: 500px; height: 500px; background: rgba(124,109,250,0.12); top: -100px; right: -100px; }
-  .orb2 { width: 400px; height: 400px; background: rgba(250,109,138,0.08); bottom: 100px; left: -100px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 8px; font: 600 15px/1.2 var(--body); text-decoration: none; border: 1.5px solid var(--accent); transition: background .15s, color .15s; }
+  .btn-solid { background: var(--accent); color: var(--on-accent); }
+  .btn-solid:hover { background: transparent; color: var(--accent); }
+  .btn-line { background: transparent; color: var(--accent); }
+  .btn-line:hover { background: var(--accent-soft); }
+  .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 120px; position: relative; max-width: 100%; }
-  .hero-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
-  .hero-tag { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent3); margin-bottom: 24px; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
-  .hero-name { font-family: var(--font-head); font-size: clamp(56px, 9vw, 110px); font-weight: 800; line-height: 0.95; letter-spacing: -3px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.8s 0.4s forwards; }
-  .hero-name .line2 { display: block; background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200%; animation: shimmer 4s linear infinite, fadeUp 0.8s 0.4s forwards; }
-  @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
-  .hero-desc { max-width: 600px; color: var(--muted); font-size: 15px; line-height: 1.8; margin-bottom: 48px; opacity: 0; animation: fadeUp 0.8s 0.6s forwards; }
-  .hero-stats { display: flex; gap: 40px; margin-bottom: 48px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
-  .hero-stat-num { font-family: var(--font-head); font-size: 28px; font-weight: 800; color: var(--accent3); }
-  .hero-stat-label { font-size: 11px; color: var(--muted); letter-spacing: 0.5px; margin-top: 2px; }
-  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.8s forwards; }
-  .btn { display: inline-block; padding: 14px 32px; border-radius: 4px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; transition: all 0.2s; cursor: pointer; }
-  .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
-  .btn-primary:hover { background: transparent; color: var(--accent); }
-  .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  /* Layout */
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0 8px; }
+  h2 { font-family: var(--head); font-size: clamp(28px, 4vw, 36px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 8px; }
+  .lede { color: var(--muted); max-width: 62ch; margin-bottom: 28px; }
 
-  section { padding: 100px 48px; max-width: 1100px; margin: 0 auto; }
-  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-  .section-title { font-family: var(--font-head); font-size: clamp(36px, 5vw, 56px); font-weight: 800; letter-spacing: -2px; line-height: 1; margin-bottom: 64px; color: var(--text); }
+  /* Hero */
+  .hero { padding: 72px 0 24px; }
+  .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: start; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; background: var(--accent-soft); color: var(--accent); padding: 6px 14px; border-radius: 999px; margin-bottom: 22px; }
+  .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #16A34A; }
+  .hero h1 { font-family: var(--head); font-weight: 800; font-size: clamp(44px, 7vw, 76px); line-height: 1; letter-spacing: -0.035em; margin-bottom: 18px; }
+  .role { font-family: var(--head); font-size: clamp(20px, 2.6vw, 26px); font-weight: 500; line-height: 1.3; margin-bottom: 18px; max-width: 30ch; }
+  .hero p.pitch { color: var(--muted); max-width: 56ch; margin-bottom: 28px; font-size: 17px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .glance { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 26px; }
+  .glance h2 { font-size: 18px; margin-bottom: 14px; }
+  .glance dl { display: grid; gap: 14px; }
+  .glance dt { font-size: 13px; color: var(--muted); }
+  .glance dd { font-weight: 500; }
+  .glance dd a { font-weight: 500; }
 
-  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .about-text p { color: var(--muted); margin-bottom: 16px; font-size: 14px; line-height: 1.9; }
-  .about-info { display: flex; flex-direction: column; gap: 16px; }
-  .info-item { display: flex; align-items: flex-start; gap: 16px; padding: 20px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; transition: border-color 0.2s; }
-  .info-item:hover { border-color: var(--accent); }
-  .info-icon { font-size: 20px; flex-shrink: 0; }
-  .info-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-  .info-val { font-size: 13px; color: var(--text); }
+  /* Proof points */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .proof div { padding: 22px 24px; border-left: 1px solid var(--line); }
+  .proof div:first-child { border-left: 0; }
+  .proof b { display: block; font-family: var(--head); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; color: var(--accent); }
+  .proof span { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
 
-  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-  .skill-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 28px; transition: all 0.25s; position: relative; overflow: hidden; }
-  .skill-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent2)); opacity: 0; transition: opacity 0.25s; }
-  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-  .skill-card:hover::before { opacity: 1; }
-  .skill-cat { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent3); margin-bottom: 12px; }
-  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag { background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 11px; padding: 4px 10px; border-radius: 3px; letter-spacing: 0.5px; }
+  /* About */
+  .about p { color: var(--muted); max-width: 66ch; margin-bottom: 14px; }
+  .about p:first-of-type { color: var(--ink); font-size: 18px; }
 
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-  .proj-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 32px; transition: all 0.3s; position: relative; overflow: hidden; display: flex; flex-direction: column; }
-  .proj-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(124,109,250,0.05), transparent); opacity: 0; transition: opacity 0.3s; }
-  .proj-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-  .proj-card:hover::after { opacity: 1; }
-  .proj-card.clickable { cursor: pointer; }
-  .proj-card.clickable:hover .proj-title { color: var(--accent); }
-  .proj-card.featured { border-color: var(--accent3); grid-column: span 2; }
-  .proj-badge { display: inline-block; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent3); background: rgba(109,250,204,0.1); border: 1px solid rgba(109,250,204,0.3); padding: 3px 10px; border-radius: 3px; margin-bottom: 16px; width: fit-content; }
-  .proj-title { font-family: var(--font-head); font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text); transition: color 0.2s; }
-  .proj-tech { font-size: 11px; color: var(--accent3); margin-bottom: 16px; letter-spacing: 0.5px; }
-  .proj-desc { color: var(--muted); font-size: 13px; line-height: 1.8; flex: 1; }
-  .proj-footer { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; align-items: center; }
-  .proj-link { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); text-decoration: none; transition: gap 0.2s; }
-  .proj-link:hover { gap: 12px; }
-  .proj-link svg { width: 14px; height: 14px; fill: currentColor; }
-  .proj-no-link { font-size: 11px; color: var(--border); letter-spacing: 1px; text-transform: uppercase; }
-  .gh-svg { width:14px; height:14px; fill:currentColor; display:inline-block; vertical-align:middle; }
+  /* Skills */
+  .skills { display: grid; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+  .skill-row { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 18px 24px; border-top: 1px solid var(--line); }
+  .skill-row:first-child { border-top: 0; }
+  .skill-row h3 { font-size: 15px; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; }
+  .tags li { font-size: 13.5px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
 
-  .exp-timeline { position: relative; padding-left: 32px; }
-  .exp-timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(to bottom, var(--accent), transparent); }
-  .exp-item { position: relative; margin-bottom: 48px; padding: 28px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; transition: border-color 0.2s; }
-  .exp-item:hover { border-color: var(--accent); }
-  .exp-item::before { content: ''; position: absolute; left: -40px; top: 32px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-  .exp-company { font-family: var(--font-head); font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
-  .exp-role { font-size: 12px; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
-  .exp-period { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
-  .exp-bullets { list-style: none; }
-  .exp-bullets li { color: var(--muted); font-size: 13px; line-height: 1.8; padding-left: 16px; position: relative; margin-bottom: 6px; }
-  .exp-bullets li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 10px; }
+  /* Experience */
+  .job { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin-bottom: 14px; }
+  .job-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; margin-bottom: 10px; }
+  .job h3 { font-family: var(--head); font-size: 20px; font-weight: 700; }
+  .job .org { color: var(--muted); }
+  .when { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .job ul { padding-left: 20px; color: var(--muted); }
+  .job li { margin-bottom: 6px; }
+  .job li::marker { color: var(--accent); }
 
-  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 24px; transition: border-color 0.2s; }
-  .cert-card:hover { border-color: var(--accent2); }
-  .cert-name { font-family: var(--font-head); font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
-  .cert-issuer { font-size: 11px; color: var(--accent2); letter-spacing: 0.5px; margin-bottom: 10px; }
-  .cert-meta { font-size: 11px; color: var(--muted); }
+  /* Projects */
+  .proj { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
+  .proj[open] { border-color: var(--accent); }
+  .proj summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto 20px; gap: 8px 20px; align-items: center; padding: 20px 24px; }
+  .proj summary::-webkit-details-marker { display: none; }
+  .proj summary::after { content: ''; width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin-bottom: 4px; transition: transform .2s; }
+  .proj[open] summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+  .proj summary:hover h3 { color: var(--accent); }
+  .proj h3 { font-family: var(--head); font-size: 20px; font-weight: 700; line-height: 1.25; }
+  .proj .one { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .result { font-size: 13.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 5px 12px; border-radius: 6px; text-align: right; max-width: 260px; }
+  .proj-body { padding: 0 24px 22px; border-top: 1px solid var(--line); }
+  .proj-body ul { padding: 16px 0 16px 20px; color: var(--muted); }
+  .proj-body li { margin-bottom: 8px; }
+  .proj-body li::marker { color: var(--accent); }
+  .proj-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .note { font-size: 14px; color: var(--muted); }
+  .link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+  .link svg { width: 16px; height: 16px; fill: currentColor; }
 
-  .lang-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
-  .lang-pill { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 8px 18px; font-size: 12px; color: var(--text); }
-  .lang-pill span { color: var(--accent3); margin-left: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .card h3 { font-family: var(--head); font-size: 18px; font-weight: 700; line-height: 1.25; }
+  .card p { color: var(--muted); font-size: 15px; flex: 1; }
+  .card .tags { margin-top: 2px; }
 
-  #contact { text-align: center; }
-  .contact-card { max-width: 600px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 56px; }
-  .contact-links { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-  .contact-link { display: flex; align-items: center; gap: 10px; padding: 14px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); text-decoration: none; font-size: 12px; letter-spacing: 0.5px; transition: all 0.2s; }
-  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  /* Education / certs */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .item { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+  .item h3 { font-family: var(--head); font-size: 18px; font-weight: 700; line-height: 1.3; }
+  .item .meta { color: var(--muted); font-size: 14.5px; margin-top: 4px; }
+  .sub { font-family: var(--head); font-size: 20px; font-weight: 700; margin: 28px 0 12px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .langs li { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 16px; font-size: 14.5px; }
+  .langs span { color: var(--muted); }
 
-  footer { text-align: center; padding: 32px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; letter-spacing: 1px; }
+  /* Contact */
+  .contact-box { background: var(--accent); color: var(--on-accent); border-radius: 16px; padding: 44px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+  .contact-box h2 { color: var(--on-accent); }
+  .contact-box p { opacity: .92; max-width: 44ch; }
+  .contact-list { display: grid; gap: 10px; list-style: none; }
+  .contact-list a { display: flex; flex-direction: column; background: color-mix(in srgb, var(--on-accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--on-accent) 28%, transparent); color: var(--on-accent); text-decoration: none; padding: 12px 16px; border-radius: 10px; font-weight: 600; word-break: break-word; }
+  .contact-list a:hover { background: color-mix(in srgb, var(--on-accent) 22%, transparent); }
+  .contact-list small { font-weight: 400; opacity: .8; font-size: 13px; }
+  .contact-box .btn-solid { background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); margin-top: 22px; }
+  .contact-box .btn-solid:hover { background: transparent; color: var(--on-accent); }
+  .contact-box :focus-visible { outline-color: var(--on-accent); }
 
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.7s, transform 0.7s; }
-  .fade-in.visible { opacity: 1; transform: none; }
+  footer { padding: 40px 24px; text-align: center; color: var(--muted); font-size: 14px; }
 
-  @media (max-width: 768px) {
-    nav { padding: 16px 20px; } .nav-links { gap: 16px; }
-    section { padding: 80px 20px; } .hero-inner { padding: 0 20px; }
-    .about-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-name { letter-spacing: -2px; }
-    .proj-card.featured { grid-column: span 1; }
-    .hero-stats { gap: 24px; }
+  @media (max-width: 860px) {
+    .hero-grid, .contact-box, .two { grid-template-columns: 1fr; }
+    .hero-grid { gap: 32px; }
+    .proof { grid-template-columns: 1fr 1fr; }
+    .proof div:nth-child(3) { border-left: 0; }
+    .proof div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .skill-row { grid-template-columns: 1fr; gap: 8px; }
+    .nav-links { display: none; }
+    .contact-box { padding: 30px 24px; }
   }
+  @media (max-width: 620px) {
+    .proj summary { grid-template-columns: 1fr 20px; }
+    .proj .result { grid-column: 1; grid-row: 2; justify-self: start; text-align: left; max-width: none; }
+    .proj summary::after { grid-column: 2; grid-row: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  @media print { .nav, .cta, .skip { display: none; } body { background: #fff; } }
 </style>
 </head>
 <body>
-<div class="orb orb1"></div>
-<div class="orb orb2"></div>
+<a class="skip" href="#main">Skip to content</a>
 
-<nav>
-  <div class="nav-logo">SB.</div>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#certifications">Certs</a>
-    <a href="#contact">Contact</a>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">Swapnil Bagale</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-solid" href="Swapnil_Bagale_Resume_AIML_Updated.pdf" download>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>Resume (PDF)
+    </a>
   </div>
-</nav>
+</header>
 
-<div id="hero">
-  <div class="hero-inner">
-    <div class="hero-tag">// AI/ML Developer · Generative AI Engineer · Ichalkaranji, India</div>
-    <h1 class="hero-name">Swapnil<br><span class="line2">Bagale.</span></h1>
-    <p class="hero-desc">AI/ML developer building production-grade intelligent systems — RAG pipelines, LLM-powered apps, NLP chatbots, and voice assistants — with Python, LangChain, FAISS, and the OpenAI API. Strong backend foundation in Spring Boot and REST APIs to match.</p>
-    <div class="hero-stats">
-      <div><div class="hero-stat-num">70%</div><div class="hero-stat-label">Manual effort reduced<br>via LLM automation</div></div>
-      <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Offline RAG inference<br>(Sanskrit chatbot)</div></div>
-      <div><div class="hero-stat-num">8.7</div><div class="hero-stat-label">MCA CGPA</div></div>
-    </div>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="#contact" class="btn btn-outline">Get in Touch</a>
-    </div>
-  </div>
-</div>
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="status">Open to AI/ML Engineer roles</div>
+          <h1>Swapnil Bagale</h1>
+          <p class="role">AI/ML Engineer for LLM, RAG, voice and agentic AI systems</p>
+          <p class="pitch">I build AI features that are measured, tested and safe to deploy: retrieval pipelines, voice assistants, agents with guardrails and fairness-audited models, served through clean REST APIs. I came to AI from backend development, so I can take a model from notebook to working endpoint.</p>
+          <div class="cta">
+            <a class="btn btn-solid" href="#projects">See my projects</a>
+            <a class="btn btn-line" href="Swapnil_Bagale_Resume_AIML_Updated.pdf" download>Download resume</a>
+            <a class="btn btn-line" href="#contact">Contact me</a>
+          </div>
+        </div>
+        <aside class="glance" aria-label="Quick facts">
+          <h2>At a glance</h2>
+          <dl>
+            <div><dt>Location</dt><dd>Ichalkaranji, Maharashtra, India</dd></div>
+            <div><dt>Education</dt><dd>MCA (2026), CGPA 8.4</dd></div>
+            <div><dt>Training</dt><dd>Google Cloud Generative AI (AICTE / SmartBridge)</dd></div>
+            <div><dt>Email</dt><dd><a href="mailto:swapnilbagale07@gmail.com">swapnilbagale07@gmail.com</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:+918856986644">+91-8856986644</a></dd></div>
+          </dl>
+        </aside>
+      </div>
 
-<section id="about">
-  <div class="section-label">01 / About</div>
-  <h2 class="section-title">Who I Am</h2>
-  <div class="about-grid fade-in">
-    <div class="about-text">
-      <p>I'm an AI/ML developer with hands-on experience building intelligent systems: RAG pipelines, LLM-powered applications, NLP chatbots, and voice assistants using Python, LangChain, FAISS, and the OpenAI API.</p>
-      <p>I integrate large language models into real-world automation, cutting manual effort by up to 70% across deployed projects, and I've worked with Generative AI on Google Cloud, prompt engineering, and embedding-based semantic search.</p>
-      <p>My backend foundation in Spring Boot and REST APIs rounds this out, letting me take an AI system from prototype to a properly deployed service.</p>
-    </div>
-    <div class="about-info">
-      <div class="info-item"><div class="info-icon">📍</div><div><div class="info-label">Location</div><div class="info-val">Ichalkaranji, Maharashtra</div></div></div>
-      <div class="info-item"><div class="info-icon">🎓</div><div><div class="info-label">Education</div><div class="info-val">MCA — Dy Patil Agriculture & Technical University (CGPA 8.7)</div></div></div>
-      <div class="info-item"><div class="info-icon">📧</div><div><div class="info-label">Email</div><div class="info-val">swapnilbagale07@gmail.com</div></div></div>
-      <div class="info-item"><div class="info-icon">📱</div><div><div class="info-label">Phone</div><div class="info-val">+91-8856986644</div></div></div>
-    </div>
-  </div>
-  <div style="margin-top: 80px;">
-    <div class="section-label">Skills</div>
-    <h2 class="section-title" style="margin-bottom:40px;">Tech Stack</h2>
-    <div class="skills-grid fade-in">
-      <div class="skill-card"><div class="skill-cat">AI & Generative AI</div><div class="skill-tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Generative AI</span><span class="tag">Prompt Engineering</span><span class="tag">Chatbot Dev</span><span class="tag">Speech Recognition</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Frameworks & Libraries</div><div class="skill-tags"><span class="tag">LangChain</span><span class="tag">FAISS</span><span class="tag">Ollama</span><span class="tag">TinyLlama</span><span class="tag">Gradio</span><span class="tag">OpenAI API</span><span class="tag">Hugging Face</span><span class="tag">Sentence Transformers</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span></div></div>
-      <div class="skill-card"><div class="skill-cat">ML Concepts</div><div class="skill-tags"><span class="tag">NLP</span><span class="tag">GAN</span><span class="tag">Deep Learning</span><span class="tag">Embedding Models</span><span class="tag">Vector Search</span><span class="tag">Semantic Retrieval</span><span class="tag">Intent Classification</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Backend & APIs</div><div class="skill-tags"><span class="tag">Spring Boot</span><span class="tag">REST API</span><span class="tag">FastAPI</span><span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Databases & Vector Stores</div><div class="skill-tags"><span class="tag">FAISS</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">SQLite</span></div></div>
-      <div class="skill-card"><div class="skill-cat">Cloud, MLOps & Tools</div><div class="skill-tags"><span class="tag">Google Cloud AI</span><span class="tag">AWS</span><span class="tag">Docker</span><span class="tag">Git/GitHub</span><span class="tag">Postman</span><span class="tag">Swagger</span><span class="tag">Jupyter</span><span class="tag">Linux CLI</span></div></div>
+      <div class="proof" role="list" aria-label="Results from my projects">
+        <div role="listitem"><b>89%</b><span>intent accuracy on 74 held-out utterances (VoiceOps)</span></div>
+        <div role="listitem"><b>0.856</b><span>ROC-AUC on an untouched 4,000-row test set (loan default model)</span></div>
+        <div role="listitem"><b>100%</b><span>offline RAG chatbot, under 2 s per answer on CPU</span></div>
+        <div role="listitem"><b>10+</b><span>REST APIs shipped, with API response time cut by ~35%</span></div>
+      </div>
     </div>
   </div>
-</section>
 
-<section id="experience">
-  <div class="section-label">02 / Experience</div>
-  <h2 class="section-title">Where I've Worked</h2>
-  <div class="exp-timeline fade-in">
-    <div class="exp-item">
-      <div class="exp-company">Implisoft</div>
-      <div class="exp-role">AI/ML Engineer</div>
-      <div class="exp-period">Jul 2026 – Present · Full-Time</div>
-      <ul class="exp-bullets">
-        <li>Building and deploying AI/ML-powered features, integrating LLMs and backend systems into production workflows</li>
+  <section id="about" class="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <p class="lede">Backend engineer turned AI/ML engineer.</p>
+      <p>I build RAG pipelines, LLM applications, NLP chatbots and voice assistants with Python, LangChain, FAISS and the OpenAI API, and I care about proving that they work: held-out test sets, automated tests and fairness audits.</p>
+      <p>My projects cover voice AI, classical ML, agentic AI with guardrails and AI governance (fairness auditing, PII protection, risk tiering). A strong Spring Boot and REST API background lets me deliver the full system, not only the model.</p>
+      <p>I completed my MCA in 2026 and trained in Generative AI on Google Cloud through an AICTE-recognised virtual internship.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="lede">The tools I use most, grouped by what they are for.</p>
+      <div class="skills">
+        <div class="skill-row"><h3>AI / ML</h3><ul class="tags"><li>LLMs</li><li>RAG</li><li>Generative AI</li><li>Prompt engineering</li><li>NLP</li><li>Deep learning</li><li>GAN</li><li>Intent classification</li><li>Embeddings</li><li>Vector search</li><li>Model evaluation (CV, ROC/PR-AUC)</li><li>Speech-to-text / TTS</li></ul></div>
+        <div class="skill-row"><h3>Agentic and responsible AI</h3><ul class="tags"><li>ReAct agents</li><li>Tool calling</li><li>Agent guardrails</li><li>Fairness auditing</li><li>PII redaction</li><li>Model cards</li><li>NIST AI RMF</li><li>EU AI Act risk tiers</li></ul></div>
+        <div class="skill-row"><h3>Frameworks</h3><ul class="tags"><li>LangChain</li><li>Hugging Face Transformers</li><li>Sentence Transformers</li><li>OpenAI API</li><li>Ollama</li><li>faster-whisper</li><li>Gradio</li><li>Scikit-learn</li><li>NumPy</li><li>Pandas</li></ul></div>
+        <div class="skill-row"><h3>Languages and backend</h3><ul class="tags"><li>Python</li><li>Java</li><li>JavaScript</li><li>SQL</li><li>Spring Boot</li><li>FastAPI</li><li>REST APIs</li><li>Pytest</li><li>Postman</li><li>Swagger</li></ul></div>
+        <div class="skill-row"><h3>Databases</h3><ul class="tags"><li>FAISS (vector DB)</li><li>MySQL</li><li>MongoDB</li><li>SQLite</li></ul></div>
+        <div class="skill-row"><h3>Cloud and tools</h3><ul class="tags"><li>Google Cloud Platform (Generative AI)</li><li>AWS</li><li>Docker</li><li>Git and GitHub</li><li>Linux</li><li>Jupyter</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="lede">Backend engineering and hands-on Generative AI training.</p>
+      <article class="job">
+        <div class="job-top"><div><h3>Backend Developer</h3><div class="org">Ascensify Technologies, Kolhapur</div></div><div class="when">January 2026 – July 2026</div></div>
+        <ul>
+          <li>Designed and deployed 10+ REST APIs with Java Spring Boot; optimised MySQL and MongoDB queries, cutting API response time by about 35%.</li>
+          <li>Worked in Agile sprints with Git and GitHub; documented APIs with Postman and Swagger and kept endpoint reliability at 99%.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="job-top"><div><h3>Virtual Intern, Google Cloud Generative AI</h3><div class="org">SmartBridge (AICTE), Remote</div></div><div class="when">February 2026 – April 2026</div></div>
+        <ul>
+          <li>Completed an AICTE-recognised program on LLM fundamentals, prompt engineering and Google Cloud AI APIs (Cert ID: VIP-AI-2026-0213).</li>
+          <li>Implemented practical Generative AI use cases on GCP, including model API integration and output evaluation.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>AI / ML projects</h2>
+      <p class="lede">Each project lists what it does and how I measured it. Select a project to see the details.</p>
+
+      <details class="proj" open>
+        <summary>
+          <div><h3>VoiceOps: voice AI assistant</h3><p class="one">Speech in, spoken answer out, with 11 skills and a safe calculator.</p></div>
+          <span class="result">89% intent accuracy</span>
+        </summary>
+        <div class="proj-body">
+          <ul>
+            <li>Built a modular voice pipeline (speech-to-text, intent classification, skill execution, text-to-speech) with 11 skills including timers, notes, a spoken-math calculator and an app launcher.</li>
+            <li>Trained a TF-IDF and Logistic Regression intent model with a confidence-threshold fallback: 89% accuracy on 74 held-out utterances, about 1 ms NLU latency, and 88% of out-of-scope requests rejected.</li>
+            <li>Added safety controls (an AST-based calculator with no eval, an allow-listed dry-run app launcher), per-stage latency tracking and 9 automated tests.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>faster-whisper</li><li>scikit-learn</li><li>pyttsx3</li><li>Pytest</li></ul>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <div><h3>Loan default risk predictor</h3><p class="one">End-to-end ML pipeline served through a validated API.</p></div>
+          <span class="result">0.856 ROC-AUC on test set</span>
+        </summary>
+        <div class="proj-body">
+          <ul>
+            <li>Built a reproducible pipeline on a 20,000-row synthetic applicant dataset: preprocessing and a 5-fold CV comparison of Logistic Regression, Random Forest and Gradient Boosting (CV ROC-AUC 0.851 for the selected model).</li>
+            <li>Tuned the decision threshold on a validation split; reached 0.856 ROC-AUC, 0.663 PR-AUC and 0.77 recall on an untouched 4,000-row test set, and explained drivers with permutation importance.</li>
+            <li>Served the model through a validated FastAPI endpoint with automated tests; kept protected attributes out of the features so the model could be audited for fairness.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>scikit-learn</li><li>pandas</li><li>FastAPI</li><li>Pydantic</li></ul>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <div><h3>AgentKit: agentic AI with guardrails</h3><p class="one">A ReAct tool-using agent written from scratch, with safety limits built in.</p></div>
+          <span class="result">5 tools, 10 tests</span>
+        </summary>
+        <div class="proj-body">
+          <ul>
+            <li>Built a ReAct tool-using agent from scratch with 5 tools (document search, safe calculator, sandboxed file reader, note writer, clock) that runs on OpenAI or local Ollama models.</li>
+            <li>Implemented guardrails: step and tool-call budgets, argument validation, repeated-call detection, malformed-output recovery, a path-traversal sandbox and human approval for write actions, all covered by 10 tests.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>ReAct</li><li>OpenAI-compatible API</li><li>Ollama</li><li>TF-IDF retrieval</li><li>Pytest</li></ul>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <div><h3>AI Governance Toolkit: responsible AI</h3><p class="one">Fairness audits, PII protection and an audit trail for ML systems.</p></div>
+          <span class="result">Found a 0.82 disparate-impact gap</span>
+        </summary>
+        <div class="proj-body">
+          <ul>
+            <li>Built a fairness audit (disparate impact, demographic parity, equal opportunity); on the loan model it flagged a regional gap (disparate-impact ratio 0.82, parity gap 0.124) while gender passed (0.88).</li>
+            <li>Added PII detection and redaction (Aadhaar with Verhoeff checksum, PAN, cards, email, phone), an LLM prompt-injection and secret guard, and a SHA-256 hash-chained, tamper-evident audit log.</li>
+            <li>Auto-generated model cards and governance reports with risk tiering and a NIST AI RMF checklist; 8 automated tests.</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>pandas</li><li>NIST AI RMF</li><li>EU AI Act risk tiers</li></ul>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <div><h3>Sanskrit RAG system: offline multilingual chatbot</h3><p class="one">Question answering over Sanskrit documents with no cloud dependency.</p></div>
+          <span class="result">100% offline, under 2 s on CPU</span>
+        </summary>
+        <div class="proj-body">
+          <ul>
+            <li>Architected a fully CPU-based RAG chatbot for Sanskrit documents (LangChain, FAISS, TinyLlama) with 100% offline inference and no cloud dependency.</li>
+            <li>Built an end-to-end ingestion pipeline (PDF and text parsing, chunking, multilingual embeddings, FAISS indexing) across 500+ chunks, with a Gradio interface that answers in under 2 seconds on CPU.</li>
+          </ul>
+          <div class="proj-foot">
+            <ul class="tags"><li>Python</li><li>LangChain</li><li>FAISS</li><li>Ollama</li><li>TinyLlama</li><li>Sentence Transformers</li><li>Gradio</li></ul>
+            <span class="note">Private project</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <div><h3>AI chatbot on institutional data</h3><p class="one">Admission-query chatbot built on a RAG pipeline.</p></div>
+          <span class="result">100+ queries a day automated</span>
+        </summary>
+        <div class="proj-body">
+          <ul>
+            <li>Deployed a domain-specific chatbot that automates 100+ daily admission queries and saves staff 3+ hours a day; intent classification covers 50+ query categories.</li>
+            <li>Designed a RAG pipeline on custom institutional data and improved response accuracy by 30% through iterative testing and prompt optimisation.</li>
+          </ul>
+          <div class="proj-foot">
+            <ul class="tags"><li>Python</li><li>RAG</li><li>NLP</li><li>Botpress</li><li>Intent classification</li></ul>
+            <span class="note">Private project</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj">
+        <summary>
+          <div><h3>AI email reply generator: Chrome extension</h3><p class="one">One-click, tone-aware replies inside Gmail.</p></div>
+          <span class="result">~70% less drafting time</span>
+        </summary>
+        <div class="proj-body">
+          <ul>
+            <li>Integrated the OpenAI API into a Gmail Chrome extension that writes context-aware, tone-customisable replies, backed by a Spring Boot REST API for prompt construction.</li>
+            <li>Reduced email drafting time by about 70% with one-click generation, using a MutationObserver for reliable injection into Gmail's single-page interface.</li>
+          </ul>
+          <div class="proj-foot">
+            <ul class="tags"><li>JavaScript (Manifest V3)</li><li>Spring Boot</li><li>OpenAI API</li><li>REST API</li></ul>
+            <a class="link" href="https://github.com/Swapnil04231/ai-email-writer-extension/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>View on GitHub</a>
+          </div>
+        </div>
+      </details>
+
+      <h3 class="sub">More projects</h3>
+      <div class="more">
+        <article class="card">
+          <h3>Jarvis AI: LLM voice assistant</h3>
+          <p>Voice assistant that combines speech recognition with an OpenAI LLM. Automates 10+ system workflows (app launch, web search, file operations), cutting manual effort by about 60%, with a plug-in skill design for new commands.</p>
+          <ul class="tags"><li>Python</li><li>OpenAI API</li><li>SpeechRecognition</li><li>pyttsx3</li></ul>
+          <a class="link" href="https://github.com/Swapnil04231/Jarvis-ai" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>House Rent Management System</h3>
+          <p>Full-stack rental platform with REST APIs for tenants, rent tracking and payment history. Reduced manual paperwork by 80%, with a designed MongoDB schema and a responsive React front end.</p>
+          <ul class="tags"><li>MongoDB</li><li>Express.js</li><li>React.js</li><li>Node.js</li></ul>
+          <a class="link" href="https://github.com/Swapnil04231/HouseRent" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>Construction ERP system</h3>
+          <p>Backend ERP with Spring Boot REST APIs across 3 modules (material intake, inventory tracking and financial reporting), built with a modular structure so new domains can be added.</p>
+          <ul class="tags"><li>Java</li><li>Spring Boot</li><li>MongoDB</li><li>REST API</li></ul>
+          <span class="note">Private project</span>
+        </article>
+        <article class="card">
+          <h3>ANPR: number plate recognition</h3>
+          <p>Detects and extracts vehicle licence plates from images using computer vision techniques and OpenCV.</p>
+          <ul class="tags"><li>Python</li><li>OpenCV</li><li>Jupyter</li></ul>
+          <a class="link" href="https://github.com/Swapnil04231/ANPR" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>Face detection system</h3>
+          <p>Identifies and highlights human faces from images or a live camera feed using Haar Cascade classifiers.</p>
+          <ul class="tags"><li>Python</li><li>OpenCV</li><li>Jupyter</li></ul>
+          <a class="link" href="https://github.com/Swapnil04231/Face-Detection" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+        <article class="card">
+          <h3>WhatsApp clone</h3>
+          <p>Real-time chat application with socket-based client and server communication for live message exchange.</p>
+          <ul class="tags"><li>Java</li><li>Servlet</li><li>Applet</li><li>Socket programming</li></ul>
+          <a class="link" href="https://github.com/Swapnil04231/Whatsapp-clone" target="_blank" rel="noopener">View on GitHub</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education and certifications</h2>
+      <p class="lede">Formal degrees plus short, practical programs in Generative AI and security.</p>
+      <div class="two">
+        <div class="item"><h3>Master of Computer Applications (MCA)</h3><p class="meta">D. Y. Patil Agriculture and Technical University, Kolhapur<br>June 2026, CGPA 8.4</p></div>
+        <div class="item"><h3>B.Sc. Forensic Science and Cyber Forensic</h3><p class="meta">Yashwantrao Chavan Institute of Science, Satara<br>June 2024, CGPA 7.2 / 10</p></div>
+      </div>
+      <h3 class="sub">Certifications</h3>
+      <div class="two">
+        <div class="item"><h3>Google Cloud Generative AI Virtual Internship</h3><p class="meta">SmartBridge / AICTE, May 2026<br>ID: VIP-AI-2026-0213</p></div>
+        <div class="item"><h3>GenAI Powered Data Analytics</h3><p class="meta">Tata / Forage, April 2026<br>EDA, risk profiling, AI-driven collections, data storytelling</p></div>
+        <div class="item"><h3>Cybersecurity Analyst</h3><p class="meta">Tata / Forage, July 2025<br>IAM fundamentals, strategy assessment, custom IAM solutions</p></div>
+      </div>
+      <h3 class="sub">Languages</h3>
+      <ul class="langs">
+        <li>English <span>(professional)</span></li><li>Hindi <span>(fluent)</span></li><li>Marathi <span>(native)</span></li><li>Kannada</li>
       </ul>
     </div>
-    <div class="exp-item">
-      <div class="exp-company">Ascensify Technologies</div>
-      <div class="exp-role">Backend Developer</div>
-      <div class="exp-period">Kolhapur · Jan 2026 – Jul 2026</div>
-      <ul class="exp-bullets">
-        <li>Designed and deployed 10+ REST APIs using Java Spring Boot; optimized MySQL/MongoDB queries, reducing API response time by ~35%</li>
-        <li>Collaborated in Agile sprints using Git/GitHub; documented APIs with Postman and Swagger, ensuring 99% endpoint reliability</li>
-        <li>Applied backend engineering best practices (MVC, modular design) directly supporting AI application deployment pipelines</li>
-      </ul>
-    </div>
-    <div class="exp-item">
-      <div class="exp-company">SmartBridge (AICTE)</div>
-      <div class="exp-role">Virtual Intern — Google Cloud Generative AI</div>
-      <div class="exp-period">Remote · Feb 2026 – Apr 2026 · Cert ID: VIP-AI-2026-0213</div>
-      <ul class="exp-bullets">
-        <li>Completed an AICTE-recognized program on Generative AI covering LLM fundamentals, prompt engineering, and Google Cloud AI APIs</li>
-        <li>Implemented practical Generative AI use cases including model API integration and output evaluation on GCP</li>
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="projects">
-  <div class="section-label">03 / Projects</div>
-  <h2 class="section-title">What I've Built</h2>
-  <div class="projects-grid fade-in">
-
-    <div class="proj-card featured">
-      <div class="proj-badge">Featured — Fully Offline RAG</div>
-      <div class="proj-title">Sanskrit RAG System — Offline Multilingual AI Chatbot</div>
-      <div class="proj-tech">Python · LangChain · FAISS · Ollama · TinyLlama · Sentence Transformers · Gradio</div>
-      <div class="proj-desc">A fully CPU-based RAG chatbot for Sanskrit documents combining LangChain orchestration, a FAISS vector store, and a TinyLlama LLM for 100% offline inference with no cloud dependency. The ingestion pipeline parses PDFs/text, chunks and embeds them multilingually, and indexes 500+ chunks for sub-second semantic retrieval. Ollama-hosted TinyLlama generates context-aware answers grounded in the retrieved chunks, served through a Gradio UI with under 2-second end-to-end response latency on CPU.</div>
-      <div class="proj-footer"><span class="proj-no-link">Private Project</span></div>
+  <section id="contact" style="padding-bottom: 64px;">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2>Let's talk</h2>
+          <p>I am looking for AI/ML Engineer and Generative AI roles. Email is the fastest way to reach me, and my resume has the full details.</p>
+          <a class="btn btn-solid" href="Swapnil_Bagale_Resume_AIML_Updated.pdf" download>Download resume (PDF)</a>
+        </div>
+        <ul class="contact-list">
+          <li><a href="mailto:swapnilbagale07@gmail.com"><small>Email</small>swapnilbagale07@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/swapnil-bagale-1914311b4/" target="_blank" rel="noopener"><small>LinkedIn</small>linkedin.com/in/swapnil-bagale-1914311b4</a></li>
+          <li><a href="https://github.com/Swapnil04231" target="_blank" rel="noopener"><small>GitHub</small>github.com/Swapnil04231</a></li>
+          <li><a href="tel:+918856986644"><small>Phone</small>+91-8856986644</a></li>
+        </ul>
+      </div>
     </div>
+  </section>
+</main>
 
-    <div class="proj-card">
-      <div class="proj-num">02</div>
-      <div class="proj-title">AI Chatbot on Custom Institutional Data</div>
-      <div class="proj-tech">Python · RAG · NLP · Botpress · Intent Classification</div>
-      <div class="proj-desc">Domain-specific AI chatbot automating 100+ daily admission queries, saving 3+ hours of manual staff time per day. Trained a RAG pipeline on custom institutional data, improving response accuracy by 30% through iterative prompt optimization, with intent classification across 50+ query categories.</div>
-      <div class="proj-footer"><span class="proj-no-link">Private Project</span></div>
-    </div>
-
-    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/ai-email-writer-extension/','_blank')">
-      <div class="proj-num">03</div>
-      <div class="proj-title">AI Email Reply Generator</div>
-      <div class="proj-tech">JavaScript · Manifest V3 · Spring Boot · OpenAI API · REST API</div>
-      <div class="proj-desc">Chrome Extension that generates context-aware, tone-customizable email replies directly inside Gmail's compose window, backed by a Spring Boot REST API for prompt construction. Cut manual email drafting time by ~70% via one-click generation, using MutationObserver for reliable DOM injection into Gmail's SPA.</div>
-      <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/ai-email-writer-extension/" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
-    </div>
-
-    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/Jarvis-ai','_blank')">
-      <div class="proj-num">04</div>
-      <div class="proj-title">Jarvis AI — LLM-Powered Voice Assistant</div>
-      <div class="proj-tech">Python · OpenAI API · LLM · SpeechRecognition · pyttsx3</div>
-      <div class="proj-desc">Modular voice assistant integrating speech recognition with an OpenAI LLM for natural language command processing. Automates 10+ system workflows — app launch, web search, file operations — reducing manual effort by ~60%, with a plug-and-play skill architecture for adding new commands.</div>
-      <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/Jarvis-ai" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
-    </div>
-
-    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/HouseRent','_blank')">
-      <div class="proj-num">05</div>
-      <div class="proj-title">House Rent Management System</div>
-      <div class="proj-tech">MongoDB · Express.js · React.js · Node.js (MERN)</div>
-      <div class="proj-desc">Full-stack rental management platform with RESTful APIs for tenants, rent tracking, and payment history, reducing manual paperwork by 80%. Includes a designed MongoDB schema and a responsive React frontend with real-time data interaction.</div>
-      <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/HouseRent" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
-    </div>
-
-    <div class="proj-card">
-      <div class="proj-num">06</div>
-      <div class="proj-title">Construction ERP System</div>
-      <div class="proj-tech">Java · Spring Boot · MongoDB · REST API</div>
-      <div class="proj-desc">Backend ERP system with Spring Boot REST APIs across 3 core modules — material intake, inventory tracking, and financial reporting — built with a modular architecture for scalability and future domain extensions.</div>
-      <div class="proj-footer"><span class="proj-no-link">Private Project</span></div>
-    </div>
-
-    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/ANPR','_blank')">
-      <div class="proj-num">07</div>
-      <div class="proj-title">ANPR — Number Plate Recognition</div>
-      <div class="proj-tech">Python · OpenCV · Jupyter Notebook</div>
-      <div class="proj-desc">Automatic Number Plate Recognition system that detects and extracts vehicle license plates from images using computer vision techniques and OpenCV.</div>
-      <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/ANPR" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
-    </div>
-
-    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/Whatsapp-clone','_blank')">
-      <div class="proj-num">08</div>
-      <div class="proj-title">WhatsApp Clone</div>
-      <div class="proj-tech">Java · Servlet · Applet · Socket Programming</div>
-      <div class="proj-desc">Real-time chat application modeled after WhatsApp, built using Java Servlets and Applets, with socket-based communication between client and server for live message exchange.</div>
-      <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/Whatsapp-clone" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
-    </div>
-
-    <div class="proj-card clickable" onclick="window.open('https://github.com/Swapnil04231/Face-Detection','_blank')">
-      <div class="proj-num">09</div>
-      <div class="proj-title">Face Detection System</div>
-      <div class="proj-tech">Python · OpenCV · Jupyter Notebook</div>
-      <div class="proj-desc">Real-time face detection system that identifies and highlights human faces from images or live camera feed using Haar Cascade classifiers.</div>
-      <div class="proj-footer"><a class="proj-link" href="https://github.com/Swapnil04231/Face-Detection" target="_blank" onclick="event.stopPropagation()"><svg class="gh-svg" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.385-1.335-1.755-1.335-1.755-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg> View on GitHub →</a></div>
-    </div>
-
-  </div>
-</section>
-
-<section id="certifications">
-  <div class="section-label">04 / Certifications</div>
-  <h2 class="section-title">Credentials</h2>
-  <div class="cert-grid fade-in">
-    <div class="cert-card">
-      <div class="cert-name">Google Cloud Generative AI Virtual Internship</div>
-      <div class="cert-issuer">SmartBridge / AICTE</div>
-      <div class="cert-meta">May 2026 · ID: VIP-AI-2026-0213</div>
-    </div>
-    <div class="cert-card">
-      <div class="cert-name">GenAI Powered Data Analytics Job Simulation</div>
-      <div class="cert-issuer">Tata / Forage</div>
-      <div class="cert-meta">April 2026 · EDA, risk profiling, AI-driven collections, data storytelling</div>
-    </div>
-    <div class="cert-card">
-      <div class="cert-name">Cybersecurity Analyst Job Simulation</div>
-      <div class="cert-issuer">Tata / Forage</div>
-      <div class="cert-meta">July 2025 · IAM fundamentals, strategy assessment, custom IAM solutions</div>
-    </div>
-  </div>
-  <div class="lang-row fade-in">
-    <div class="lang-pill">English <span>Professional</span></div>
-    <div class="lang-pill">Hindi <span>Fluent</span></div>
-    <div class="lang-pill">Marathi <span>Native</span></div>
-    <div class="lang-pill">Kannada <span>Conversational</span></div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="section-label">05 / Contact</div>
-  <h2 class="section-title">Let's Connect</h2>
-  <div class="contact-card fade-in">
-    <p style="color:var(--muted); font-size:14px; line-height:1.8; margin-bottom:8px;">I'm open to AI/ML Developer and Generative AI Engineer roles, collaborations, and interesting projects.<br>Feel free to reach out!</p>
-    <div class="contact-links">
-      <a href="mailto:swapnilbagale07@gmail.com" class="contact-link"><span>✉</span> swapnilbagale07@gmail.com</a>
-      <a href="https://github.com/Swapnil04231" target="_blank" class="contact-link"><span>⌥</span> GitHub</a>
-      <a href="https://www.linkedin.com/in/swapnil-bagale-1914311b4/" target="_blank" class="contact-link"><span>in</span> LinkedIn</a>
-      <a href="tel:8856986644" class="contact-link"><span>☎</span> +91-8856986644</a>
-    </div>
-  </div>
-</section>
-
-<footer>© 2026 Swapnil Bagale &nbsp;·&nbsp; Built with passion</footer>
-
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
+<footer>© 2026 Swapnil Bagale</footer>
 </body>
 </html>
